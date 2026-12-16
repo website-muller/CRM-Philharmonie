@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM mécènes crème</title>
+<meta name="claude:search" content="Maquette de CRM de mécènes et partenaires pour un programme d'orchestres d'enfants, en version crème et pastel, avec données fictives. Tableau de bord d'échéances, pipeline de prospection, fiches mécènes et démos d'assistance IA. Fond crème, typographie géométrique, étiquettes en capitales monospace, filets pointillés et accent vert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Fira+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#666,#a3a3a3);--line:light-dark(#e3e3e3,#2a2a2a);--soft:light-dark(#f5f5f5,#181818);--red:light-dark(#e4002b,#ff4d5e);--redbg:light-dark(#fde8ec,#3a1218);--ok:light-dark(#1f7a4d,#5fd39a);--ia:light-dark(#2b3cff,#8c96ff);--iabg:light-dark(#eceeff,#1b1e3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-top:8px solid var(--ink);padding-top:22px;padding-bottom:6px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:6px 0 0;font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:18px;border-bottom:2px solid var(--ink)}
+nav a{flex:none;padding:12px 16px;text-decoration:none;color:var(--ink);font-weight:600;border-radius:6px 6px 0 0;min-height:44px}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.card:focus-visible,tr:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main{padding-top:24px;padding-bottom:60px}
+section[hidden]{display:none}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px;font-stretch:112%;font-weight:800}
+h3{font-size:18px;margin:0 0 10px;font-weight:700}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:600}
+button.pri{background:var(--ink);color:var(--bg)}
+button.sm{min-height:36px;padding:4px 10px;font-size:14px;border-width:1px}
+input,select,textarea{min-height:44px;padding:8px 10px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);width:100%}
+textarea{min-height:140px;resize:vertical}
+label{font-size:14px;color:var(--mut);display:block;margin-bottom:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;border-top:2px solid var(--ink);margin-bottom:28px}
+.kpi{padding:14px 16px 16px 0;border-bottom:1px solid var(--line)}
+.kpi b{display:block;font-size:clamp(34px,4.5vw,52px);line-height:1;font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mut);font-size:15px}
+.kpi.alert b{color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px}
+.panel{border-top:2px solid var(--ink);padding-top:12px}
+.row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .d{flex:none;width:76px;font-variant-numeric:tabular-nums;font-weight:700}
+.row .d small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.row .t{flex:1}
+.row .t small{color:var(--mut);display:block;font-size:14px}
+.late .d{color:var(--red)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);white-space:nowrap;font-weight:600}
+.tag.ia{background:var(--iabg);color:var(--ia);border-color:transparent}
+.tag.red{background:var(--redbg);color:var(--red);border-color:transparent}
+.tag.ok{color:var(--ok)}
+a.lk{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
+.bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.bar i.w{background:var(--red)}
+.funnel .fr{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.funnel .fr span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+/* pipeline */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+.col{background:var(--soft);border-radius:10px;padding:10px;min-height:280px;scroll-snap-align:start;border:2px solid transparent}
+.col.over{border-color:var(--red)}
+.col h3{font-size:15px;display:flex;justify-content:space-between;gap:6px;margin-bottom:4px}
+.col .sum{font-size:13px;color:var(--mut);margin-bottom:8px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;cursor:grab}
+.card b{display:block;font-size:15px}
+.card .m{display:flex;justify-content:space-between;font-size:14px;margin:4px 0;font-variant-numeric:tabular-nums}
+.card small{color:var(--mut);display:block;font-size:13px}
+.card select{min-height:36px;font-size:14px;padding:4px;margin-top:6px}
+.card.lost{opacity:.6}
+/* list */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tools input{flex:1 1 220px;width:auto}.tools select{flex:0 1 200px;width:auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--soft)}
+/* fiche */
+dialog{border:0;padding:0;width:min(980px,100%);max-height:100%;height:100%;margin:0 0 0 auto;background:var(--bg);color:var(--ink);box-shadow:-10px 0 40px #0004}
+dialog::backdrop{background:#0006}
+.fh{position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--ink);padding:16px max(3vw,16px);display:flex;justify-content:space-between;gap:12px;align-items:start;z-index:2}
+.fh h2{margin:0 0 4px}
+.fb{padding:16px max(3vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:26px}
+.fb .full{grid-column:1/-1}
+dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}
+dt{color:var(--mut)}dd{margin:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--ink)}
+.chk.done span{text-decoration:line-through;color:var(--mut)}
+.chk .v{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--iabg);border-radius:10px;padding:12px 14px;font-size:15px}
+.note b{color:var(--ia)}
+.warn{background:var(--redbg);border-radius:10px;padding:12px 14px;font-size:15px}
+.form2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;align-items:end}
+/* IA */
+.ia-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0;border-top:2px solid var(--ink);margin-bottom:34px}
+.ia-step{padding:14px 16px 16px 0;border-bottom:1px solid var(--line)}
+.ia-step h3{display:flex;gap:8px;align-items:baseline}
+.ia-step p{margin:0 0 6px;font-size:15px}
+.ia-step small{color:var(--mut);font-size:14px;display:block}
+.demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-bottom:36px}
+.out{border:2px solid var(--ia);border-radius:10px;padding:14px;min-height:200px;font-size:15px}
+.out pre{white-space:pre-wrap;font:inherit;margin:0}
+.out .empty{color:var(--mut)}
+.prop{padding:8px 0;border-bottom:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fine{font-size:13px;color:var(--mut)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}dl{grid-template-columns:1fr}dt{margin-top:6px}}
+</style>
+<style>
+:root{--bg:light-dark(#F8F5F1,#262524);--ink:light-dark(#262524,#F8F5F1);--mut:light-dark(#7c7a77,#b3b0ab);--line:light-dark(rgba(38,37,36,.22),rgba(248,245,241,.2));--soft:light-dark(#fff,#2f2e2c);--red:light-dark(#c4472c,#ff9b85);--redbg:light-dark(#FFC7C7,#4a2626);--ok:light-dark(#528361,#8fc79f);--ia:light-dark(#262524,#F8F5F1);--iabg:light-dark(#D8C7FF,#3b3150);--act:#528361;--mono:500 12px/1 'Fira Mono',Menlo,Consolas,monospace}
+b,strong,.row .d,a.lk{font-weight:500}
+body{font-family:Jost,'Century Gothic',Futura,sans-serif;letter-spacing:-.01em}
+header{border-top:0;padding-top:20px}
+.logo{display:block;margin:0 auto 26px;width:120px;height:auto;color:var(--ink)}
+.over{font:var(--mono);text-transform:uppercase;color:var(--mut);margin:0 0 12px;display:block}
+h1{font-weight:500;font-stretch:100%;letter-spacing:-.03em;font-size:clamp(38px,6vw,60px);line-height:1}
+h2{font-weight:500;font-stretch:100%;letter-spacing:-.02em;font-size:clamp(28px,3.4vw,40px);line-height:1}
+h3{font-weight:500;letter-spacing:-.01em}
+nav{border-bottom:1px dashed var(--line);border-top:1px dashed var(--line);gap:0;justify-content:center;margin-top:26px}
+nav a{font:var(--mono);text-transform:uppercase;border-radius:0;padding:16px 18px;display:flex;align-items:center}
+nav a[aria-current=page]{background:transparent;color:var(--act)}
+nav a[aria-current=page]::before{content:"◆";margin-right:8px}
+button{font:var(--mono);font-size:13px;text-transform:uppercase;border-radius:0;border:1px solid var(--line);background:var(--soft);padding:12px 18px}
+button::before{content:"↪ "}
+button.pri{background:var(--act);color:#fff;border-color:var(--act)}
+input,select,textarea{border-radius:2px;border-color:var(--line);background:var(--soft);font-family:Jost,sans-serif}
+label,th,.tag,.kpi span,.col .sum,dt{font-family:'Fira Mono',Menlo,monospace;text-transform:uppercase;font-size:12px;letter-spacing:0}
+.tag{border-radius:2px;border:0;background:#E3E3E3;color:#262524;padding:3px 8px}
+.tag.ia{background:#D8C7FF;color:#262524}.tag.red{background:#FFC7C7;color:#262524}.tag.ok{background:#DBFFC7;color:#262524}
+.kpis{border-top:1px dashed var(--line)}
+.kpi{border-bottom:1px dashed var(--line)}
+.kpi b{font-weight:500;font-stretch:100%;letter-spacing:-.03em;font-size:clamp(40px,5vw,60px)}
+.kpi.alert b{color:var(--red)}
+.panel{border-top:1px dashed var(--line)}
+.row{border-bottom:1px dashed var(--line)}
+.late .d{color:var(--red)}
+.bar{border:0;border-radius:0;background:light-dark(#E3E3E3,#3a3937);height:10px}
+.bar i{background:var(--ink)}.bar i.w{background:var(--act)}
+.col{background:light-dark(#efe9e1,#2f2e2c);border-radius:2px}
+.col:nth-child(6){background:light-dark(#FFEAC7,#3d3426)}.col:nth-child(7){background:light-dark(#DBFFC7,#27362a)}
+.card{border-radius:2px;border-color:#E3E3E3;background:light-dark(#fff,#262524)}
+th{border-bottom:1px solid var(--ink)}
+td{border-bottom:1px dashed var(--line)}
+a.lk{font-weight:500;text-decoration-style:dashed}
+dialog{background:var(--bg);box-shadow:none;border-left:1px solid var(--line)}
+.fh{background:var(--bg);border-bottom:1px dashed var(--line)}
+.note{background:#D8C7FF;color:#262524;border-radius:2px}.note b{color:#262524}
+.warn{background:#FFC7C7;color:#262524;border-radius:2px}
+.ia-grid{border-top:1px dashed var(--line)}.ia-step{border-bottom:1px dashed var(--line)}
+.ia-step h3::before{content:"◆";color:var(--act);font-size:12px}
+.out{border:1px solid #E3E3E3;border-radius:2px;background:light-dark(#fff,#2f2e2c)}
+.toast{background:var(--act);color:#fff;border-radius:0;font:var(--mono);text-transform:uppercase}
+.chk input{accent-color:var(--act)}
+.gd-band{position:relative;overflow:hidden;isolation:isolate;height:clamp(70px,10vw,120px)}
+.gd-band::before{content:"";position:absolute;inset:-30%;z-index:-2;filter:blur(32px);background:radial-gradient(40% 60% at 20% 40%,#E8613C 0%,transparent 70%),radial-gradient(45% 70% at 70% 60%,#F7C7D6 0%,transparent 70%),radial-gradient(35% 60% at 55% 20%,#F4A261 0%,transparent 70%),#F2B8A0}
+.gd-band::after{content:"";position:absolute;inset:0;z-index:-1;mix-blend-mode:multiply;background-image:radial-gradient(rgba(0,0,0,.10) .7px,transparent 1.1px);background-size:4px 4px}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.card:focus-visible,tr:focus-visible{outline-color:var(--act)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="gd-band" aria-hidden="true"></div>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <span class="over">[Maquette · CRM mécènes et partenaires]</span>
+      <h1>CRM mécènes Démos</h1>
+      <p class="sub">Maquette de travail. Toutes les structures, personnes et montants sont fictifs. Vos modifications restent dans ce navigateur.</p>
+    </div>
+    <button id="reset" class="sm">Réinitialiser la démo</button>
+  </div>
+  <nav aria-label="Vues">
+    <a href="#tableau">Tableau de bord</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#mecenes">Mécènes</a>
+    <a href="#ia">Assistance IA</a>
+    <a href="#modele">Modèle de données</a>
+  </nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<section id="v-tableau">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="panel"><h3>À faire dans les 30 jours <span class="tag ia">relances IA prêtes</span></h3><div id="todo"></div></div>
+    <div class="panel"><h3>Pipeline 2027 par étape</h3><div class="funnel" id="funnel"></div>
+      <p class="fine" id="obj"></p>
+      <h3 style="margin-top:22px">Conventions à renouveler sous 6 mois</h3><div id="renew"></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-pipeline" hidden>
+  <h2>Prospection et renouvellements</h2>
+  <p class="sub" style="margin:-6px 0 16px">Glissez une carte d'une colonne à l'autre, ou changez son étape dans la liste. Montant pondéré = montant × probabilité de l'étape.</p>
+  <div class="board" id="board"></div>
+</section>
+
+<section id="v-mecenes" hidden>
+  <h2>Mécènes et partenaires</h2>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Rechercher un nom, un contact, un secteur" aria-label="Rechercher">
+    <select id="fstat" aria-label="Filtrer par statut"><option value="">Tous les statuts</option><option>Actif</option><option>À renouveler</option><option>Prospect</option></select>
+    <select id="ftype" aria-label="Filtrer par type"><option value="">Tous les types</option></select>
+  </div>
+  <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Mécène</th><th>Type</th><th>Statut</th><th style="text-align:right">Cumul des dons</th><th>Fin de convention</th><th>Prochaine action</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="v-ia" hidden>
+  <h2>Où l'IA intervient</h2>
+  <div class="ia-grid" id="iagrid"></div>
+
+  <h2>Démo : un email devient une mise à jour de fiche</h2>
+  <div class="demo">
+    <div>
+      <label for="mail">Email ou compte rendu de réunion reçu</label>
+      <textarea id="mail" rows="11"></textarea>
+      <div class="btns"><button class="pri" id="analyse">Analyser</button><button id="mailEx">Remettre l'exemple</button></div>
+      <p class="fine">Démo hors ligne : des règles simples imitent ce que ferait Claude branché sur la boîte mail. En production, rien n'est écrit dans la fiche sans votre validation.</p>
+    </div>
+    <div class="out" id="mailOut"><p class="empty">Les propositions de mise à jour s'afficheront ici.</p></div>
+  </div>
+
+  <h2>Démo : briefing avant rendez-vous</h2>
+  <div class="demo">
+    <div>
+      <label for="briefSel">Mécène rencontré</label>
+      <select id="briefSel"></select>
+      <div class="btns"><button class="pri" id="briefGo">Générer le briefing</button><button id="briefCopy">Copier</button></div>
+      <p class="fine">Assemblé à partir de la fiche. En production, Claude y ajoute l'actualité publique du mécène et les échanges récents de la boîte mail et des notes de réunion.</p>
+    </div>
+    <div class="out" id="briefOut"><p class="empty">Choisissez un mécène puis générez.</p></div>
+  </div>
+
+  <h2>Démo : relances de la semaine</h2>
+  <div id="relances"></div>
+</section>
+
+<section id="v-modele" hidden>
+  <h2>Ce que contient une fiche</h2>
+  <div class="grid2" id="modele"></div>
+  <h2 style="margin-top:36px">Comment le mettre en place</h2>
+  <div class="grid2" id="stack"></div>
+</section>
+
+</div></main>
+
+<dialog id="fiche" aria-labelledby="fTitle"><div id="fInner"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const T0=new Date();T0.setHours(0,0,0,0);
+const D=n=>{const d=new Date(T0);d.setDate(d.getDate()+n);return iso(d)};
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const days=s=>Math.round((parse(s)-T0)/864e5);
+const Y=T0.getFullYear();
+const fmtD=s=>parse(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const fmtDY=s=>parse(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const eur=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(n)+' €';
+const keur=n=>n>=1000?new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(n/1000)+' k€':eur(n);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const rel=n=>n===0?"aujourd'hui":n<0?'il y a '+(-n)+' j':'dans '+n+' j';
+
+const STAGES=[['Identifié',10],['Qualifié',25],['Premier contact',35],['Rendez-vous',50],['Proposition envoyée',60],['Négociation',80],['Signé',100],['Perdu',0]];
+const PROBA=Object.fromEntries(STAGES);
+const OBJ=600000;
+
+const SEED=()=>({
+M:[
+{id:'arp',nom:'Fondation Arpèges',type:"Fondation d'entreprise",secteur:'Musique et éducation',statut:'À renouveler',resp:'Directrice',
+ contact:{nom:'Hélène Garnier',role:'Déléguée générale',email:'h.garnier@arpeges.example.org',tel:'01 55 55 01 23'},
+ interets:"Éducation artistique, égalité des chances, mesure d'impact",
+ dons:[{an:Y-3,m:60000,nat:'Financier',aff:'Orchestre Nord-Est'},{an:Y-2,m:80000,nat:'Financier',aff:'Orchestre Nord-Est'},{an:Y-1,m:80000,nat:'Financier',aff:'Orchestre Nord-Est'},{an:Y,m:80000,nat:'Financier',aff:'Orchestre Nord-Est'}],
+ conv:{ref:'CONV-'+(Y-2)+'-014',debut:D(-1050),fin:D(45),m:240000,statut:'Signée, pluriannuelle 3 ans',recu:'Reçus émis'},
+ cp:[{lib:'20 places pour le concert de fin de saison',v:1200,due:D(180),f:false},{lib:'Logo dans le rapport annuel',v:0,due:D(100),f:false},{lib:'Visite de répétition pour les salariés',v:600,due:D(-40),f:true}],
+ rep:[{lib:'Bilan pédagogique et financier de la saison',due:D(38),f:false},{lib:'Bilan intermédiaire',due:D(-150),f:true}],
+ inter:[{date:D(-1),type:'Rendez-vous',res:'Point renouvellement avec H. Garnier. Accueil positif, CA de la fondation en mars.',src:'Compte rendu'},{date:D(-35),type:'Email',res:'Envoi des photos du concert de Noël.',src:'Email'}],
+ act:[{lib:'Préparer la proposition de renouvellement 3 ans',due:D(10),f:false}]},
+{id:'val',nom:'Valmont Énergie',type:'Entreprise',secteur:'Énergie',statut:'Actif',resp:'Louis',
+ contact:{nom:'Karim Benali',role:'Directeur RSE',email:'k.benali@valmont.example.org',tel:'01 55 55 02 45'},
+ interets:'Ancrage territorial, engagement des salariés',
+ dons:[{an:Y-1,m:50000,nat:'Financier',aff:'Orchestre Seine-Sud'},{an:Y,m:50000,nat:'Financier',aff:'Orchestre Seine-Sud'},{an:Y,m:12000,nat:'Compétences',aff:'Logistique tournée'}],
+ conv:{ref:'CONV-'+(Y-1)+'-006',debut:D(-330),fin:D(400),m:150000,statut:'Signée, pluriannuelle 3 ans',recu:'Reçu '+Y+' à émettre'},
+ cp:[{lib:'Concert privé pour le comité de direction',v:9000,due:D(120),f:false},{lib:'Mention dans le dossier de presse',v:0,due:D(60),f:false}],
+ rep:[{lib:'Rapport annuel d’activité',due:D(25),f:false}],
+ inter:[{date:D(-12),type:'Appel',res:'Souhaite étendre le mécénat de compétences aux transports.',src:'Note'}],
+ act:[{lib:'Émettre le reçu fiscal '+Y,due:D(5),f:false},{lib:'Chiffrer l’extension compétences',due:D(14),f:false}]},
+{id:'ost',nom:'Banque Ostral',type:'Entreprise',secteur:'Banque',statut:'Actif',resp:'Directrice',
+ contact:{nom:'Claire Vasseur',role:'Responsable mécénat',email:'c.vasseur@ostral.example.org',tel:'01 55 55 03 67'},
+ interets:'Jeunesse, grands événements, visibilité',
+ dons:[{an:Y-2,m:100000,nat:'Financier',aff:'Programme national'},{an:Y-1,m:120000,nat:'Financier',aff:'Programme national'},{an:Y,m:120000,nat:'Financier',aff:'Programme national'}],
+ conv:{ref:'CONV-'+(Y-2)+'-002',debut:D(-700),fin:D(330),m:360000,statut:'Signée, pluriannuelle 3 ans',recu:'Reçus émis'},
+ cp:[{lib:'40 places en loge, concert de gala',v:8000,due:D(150),f:false},{lib:'Logo sur le programme de salle',v:0,due:D(150),f:false}],
+ rep:[{lib:'Indicateurs d’impact semestriels',due:D(9),f:false}],
+ inter:[{date:D(-20),type:'Déjeuner',res:'Intérêt pour soutenir le concert de gala 2027.',src:'Compte rendu'}],
+ act:[{lib:'Envoyer la proposition gala',due:D(3),f:false}]},
+{id:'aria',nom:'Fonds de dotation Aria',type:'Fonds de dotation',secteur:'Philanthropie',statut:'Actif',resp:'Louis',
+ contact:{nom:'Paul Lemaire',role:'Président',email:'p.lemaire@aria.example.org',tel:'01 55 55 04 89'},
+ interets:'Instruments, lutherie, transmission',
+ dons:[{an:Y-1,m:25000,nat:'Financier',aff:'Achat d’instruments'},{an:Y,m:30000,nat:'Financier',aff:'Achat d’instruments'}],
+ conv:{ref:'CONV-'+(Y-1)+'-011',debut:D(-300),fin:D(65),m:55000,statut:'Signée, 2 ans',recu:'Reçus émis'},
+ cp:[{lib:'Remise d’un instrument lors d’un concert',v:0,due:D(70),f:false}],
+ rep:[{lib:'Inventaire des instruments financés',due:D(-4),f:false}],
+ inter:[{date:D(-60),type:'Email',res:'Accord pour le versement de la 2e tranche.',src:'Email'}],
+ act:[]},
+{id:'mut',nom:'Mutuelle Horizon Solidaire',type:'Entreprise',secteur:'Assurance et mutuelle',statut:'À renouveler',resp:'Louis',
+ contact:{nom:'Sophie Martin',role:'Chargée de partenariats',email:'s.martin@horizon.example.org',tel:'01 55 55 05 12'},
+ interets:'Santé, bien-être des enfants, quartiers prioritaires',
+ dons:[{an:Y-1,m:30000,nat:'Financier',aff:'Orchestre Val-de-Marne'},{an:Y,m:30000,nat:'Financier',aff:'Orchestre Val-de-Marne'}],
+ conv:{ref:'CONV-'+(Y-1)+'-003',debut:D(-710),fin:D(-20),m:60000,statut:'Échue',recu:'Reçus émis'},
+ cp:[{lib:'Atelier découverte pour enfants des salariés',v:1500,due:D(-30),f:true}],
+ rep:[{lib:'Bilan final de la convention',due:D(12),f:false}],
+ inter:[{date:D(-45),type:'Email',res:'Budget 2027 en cours d’arbitrage, recontacter après janvier.',src:'Email'}],
+ act:[{lib:'Relancer pour le renouvellement',due:D(20),f:false}]},
+{id:'mer',nom:'Cabinet Mérel Avocats',type:'Entreprise',secteur:'Conseil juridique',statut:'Actif',resp:'Louis',
+ contact:{nom:'Antoine Mérel',role:'Associé',email:'a.merel@merel.example.org',tel:'01 55 55 06 34'},
+ interets:'Mécénat de compétences, pro bono',
+ dons:[{an:Y,m:18000,nat:'Compétences',aff:'Conseil juridique'}],
+ conv:{ref:'CONV-'+Y+'-009',debut:D(-200),fin:D(165),m:18000,statut:'Signée, 1 an',recu:'Valorisation à attester'},
+ cp:[{lib:'Invitation au concert de fin de saison',v:300,due:D(180),f:false}],
+ rep:[{lib:'Attestation de valorisation des heures',due:D(30),f:false}],
+ inter:[],act:[]},
+{id:'del',nom:'Famille Delorme',type:'Grand donateur',secteur:'Particuliers',statut:'Actif',resp:'Directrice',
+ contact:{nom:'Isabelle Delorme',role:'Donatrice',email:'i.delorme@mail.example.org',tel:'01 55 55 07 56'},
+ interets:'Violoncelle, rencontres avec les enfants',
+ dons:[{an:Y-2,m:10000,nat:'Financier',aff:'Libre'},{an:Y-1,m:15000,nat:'Financier',aff:'Libre'},{an:Y,m:15000,nat:'Financier',aff:'Libre'}],
+ conv:null,
+ cp:[{lib:'Rencontre avec un orchestre en répétition',v:0,due:D(50),f:false}],
+ rep:[{lib:'Lettre personnelle de fin d’année',due:D(8),f:false}],
+ inter:[{date:D(-90),type:'Concert',res:'Présente au concert de rentrée, très touchée.',src:'Note'}],act:[]},
+{id:'sor',nom:'Maison Sorel',type:'Entreprise',secteur:'Luxe',statut:'Prospect',resp:'Directrice',
+ contact:{nom:'Margaux Ferrand',role:'Directrice de la communication',email:'m.ferrand@sorel.example.org',tel:'01 55 55 08 78'},
+ interets:'Savoir-faire, excellence, image',dons:[],conv:null,cp:[],rep:[],
+ inter:[{date:D(-8),type:'Rendez-vous',res:'Premier rendez-vous. Intéressés par un parrainage de pupitre.',src:'Compte rendu'}],
+ act:[{lib:'Envoyer le dossier de parrainage',due:D(2),f:false}]},
+{id:'ker',nom:'Transports Kerval',type:'Entreprise',secteur:'Logistique',statut:'Prospect',resp:'Louis',
+ contact:{nom:'Yann Le Goff',role:'Secrétaire général',email:'y.legoff@kerval.example.org',tel:'01 55 55 09 90'},
+ interets:'Territoires, emploi des jeunes',dons:[],conv:null,cp:[],rep:[],
+ inter:[{date:D(-15),type:'Email',res:'Proposition envoyée : 40 k€ sur 2 ans.',src:'Email'}],
+ act:[{lib:'Relancer sur la proposition',due:D(-1),f:false}]},
+{id:'lum',nom:'Fondation Lumen pour l’enfance',type:'Fondation abritée',secteur:'Philanthropie',statut:'Prospect',resp:'Louis',
+ contact:{nom:'Nadia Rahmani',role:'Chargée de programmes',email:'n.rahmani@lumen.example.org',tel:'01 55 55 10 11'},
+ interets:'Enfance, appels à projets annuels',dons:[],conv:null,cp:[],rep:[],
+ inter:[],act:[{lib:'Déposer le dossier à l’appel à projets',due:D(28),f:false}]},
+{id:'alt',nom:'Groupe Altéa Immobilier',type:'Entreprise',secteur:'Immobilier',statut:'Prospect',resp:'Louis',
+ contact:{nom:'À identifier',role:'Direction RSE',email:'',tel:''},
+ interets:'Rénovation urbaine, quartiers prioritaires',dons:[],conv:null,cp:[],rep:[],inter:[],act:[{lib:'Trouver le bon interlocuteur',due:D(21),f:false}]}
+],
+P:[
+{id:'p1',mid:'arp',lib:'Renouvellement 3 ans',stage:'Négociation',m:270000,next:'Proposition chiffrée',due:D(10)},
+{id:'p2',mid:'ost',lib:'Concert de gala',stage:'Rendez-vous',m:30000,next:'Envoyer la proposition',due:D(3)},
+{id:'p3',mid:'sor',lib:'Parrainage de pupitre',stage:'Rendez-vous',m:100000,next:'Dossier de parrainage',due:D(2)},
+{id:'p4',mid:'ker',lib:'Soutien 2 ans',stage:'Proposition envoyée',m:40000,next:'Relance',due:D(-1)},
+{id:'p5',mid:'val',lib:'Extension compétences',stage:'Proposition envoyée',m:20000,next:'Chiffrage',due:D(14)},
+{id:'p6',mid:'mut',lib:'Renouvellement',stage:'Premier contact',m:35000,next:'Relance après arbitrage',due:D(20)},
+{id:'p7',mid:'lum',lib:'Appel à projets enfance',stage:'Qualifié',m:75000,next:'Dépôt du dossier',due:D(28)},
+{id:'p8',mid:'alt',lib:'Premier soutien',stage:'Identifié',m:150000,next:'Trouver l’interlocuteur',due:D(21)},
+{id:'p9',mid:'del',lib:'Don '+(Y+1),stage:'Signé',m:15000,next:'Lettre de remerciement',due:D(8)},
+{id:'p10',mid:null,lib:'Éditions Corail (refus, budget gelé)',stage:'Perdu',m:25000,next:'Recontacter en '+(Y+1),due:D(200)}
+]});
+
+const KEY='demos-crm-v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.M)S=SEED();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const byId=id=>S.M.find(m=>m.id===id);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)};
+
+const cumul=m=>m.dons.reduce((a,d)=>a+d.m,0);
+const nextAct=m=>m.act.filter(a=>!a.f).sort((a,b)=>a.due.localeCompare(b.due))[0];
+const lk=(id,txt)=>`<a class="lk" data-open="${esc(id)}" tabindex="0">${esc(txt)}</a>`;
+
+/* échéances consolidées */
+function echeances(){
+  const out=[];
+  for(const m of S.M){
+    m.rep.forEach((r,i)=>!r.f&&out.push({mid:m.id,k:'rep',i,lib:r.lib,due:r.due,cat:'Reporting'}));
+    m.cp.forEach((c,i)=>!c.f&&out.push({mid:m.id,k:'cp',i,lib:c.lib,due:c.due,cat:'Contrepartie'}));
+    m.act.forEach((a,i)=>!a.f&&out.push({mid:m.id,k:'act',i,lib:a.lib,due:a.due,cat:'Action'}));
+    if(m.conv&&days(m.conv.fin)<=180&&days(m.conv.fin)>-60)out.push({mid:m.id,k:'conv',lib:'Fin de convention '+m.conv.ref,due:m.conv.fin,cat:'Renouvellement'});
+  }
+  return out.sort((a,b)=>a.due.localeCompare(b.due));
+}
+
+/* TABLEAU */
+function renderTableau(){
+  const engag=S.M.reduce((a,m)=>a+m.dons.filter(d=>d.an===Y).reduce((x,d)=>x+d.m,0),0);
+  const open=S.P.filter(p=>p.stage!=='Signé'&&p.stage!=='Perdu');
+  const pond=open.reduce((a,p)=>a+p.m*PROBA[p.stage]/100,0);
+  const signed=S.P.filter(p=>p.stage==='Signé').reduce((a,p)=>a+p.m,0);
+  const E=echeances();
+  const late=E.filter(e=>days(e.due)<0).length;
+  const rep30=E.filter(e=>e.cat==='Reporting'&&days(e.due)<=30).length;
+  $('#kpis').innerHTML=[
+    [keur(engag),'reçus ou engagés en '+Y,''],
+    [keur(pond),'de pipeline pondéré pour '+(Y+1),''],
+    [rep30,'rapports aux mécènes à rendre sous 30 jours',''],
+    [late,'échéances dépassées',late?'alert':'']
+  ].map(([b,s,c])=>`<div class="kpi ${c}"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('#todo').innerHTML=E.filter(e=>days(e.due)<=30).map(e=>{const n=days(e.due),m=byId(e.mid);
+    return `<div class="row ${n<0?'late':''}"><div class="d">${fmtD(e.due)}<small>${rel(n)}</small></div><div class="t">${esc(e.lib)}<small>${lk(m.id,m.nom)} · ${e.cat}</small></div></div>`}).join('')||'<p class="fine">Rien sur les 30 prochains jours.</p>';
+  const st=STAGES.filter(s=>s[0]!=='Perdu');
+  const tot=st.map(([s])=>S.P.filter(p=>p.stage===s).reduce((a,p)=>a+p.m,0));
+  const mx=Math.max(...tot,1);
+  $('#funnel').innerHTML=st.map(([s,pr],i)=>`<div class="fr"><span>${s}</span><div class="bar"><i class="${s==='Signé'?'w':''}" style="width:${tot[i]/mx*100}%"></i></div><span>${keur(tot[i])}</span></div>`).join('');
+  $('#obj').textContent=`Objectif ${Y+1} : ${keur(OBJ)} de nouveaux engagements. Signé ${keur(signed)}, pondéré ouvert ${keur(pond)}, soit ${Math.round((signed+pond)/OBJ*100)} % de l'objectif.`;
+  $('#renew').innerHTML=S.M.filter(m=>m.conv&&days(m.conv.fin)<=180).sort((a,b)=>a.conv.fin.localeCompare(b.conv.fin)).map(m=>{const n=days(m.conv.fin);
+    return `<div class="row ${n<0?'late':''}"><div class="d">${fmtD(m.conv.fin)}<small>${rel(n)}</small></div><div class="t">${lk(m.id,m.nom)}<small>${keur(m.conv.m)} sur la convention en cours · ${esc(m.resp)}</small></div></div>`}).join('');
+}
+
+/* PIPELINE */
+function renderBoard(){
+  $('#board').innerHTML=STAGES.map(([s,pr])=>{const ps=S.P.filter(p=>p.stage===s);const t=ps.reduce((a,p)=>a+p.m,0);
+    return `<div class="col" data-stage="${s}"><h3><span>${s}</span><span>${ps.length}</span></h3><div class="sum">${keur(t)} · proba ${pr} %</div>${ps.map(card).join('')}</div>`}).join('');
+}
+function card(p){const m=p.mid&&byId(p.mid);const n=days(p.due);
+  return `<div class="card ${p.stage==='Perdu'?'lost':''}" draggable="true" data-pid="${p.id}" tabindex="0"><b>${m?esc(m.nom):''}</b><small>${esc(p.lib)}</small>
+  <div class="m"><span>${keur(p.m)}</span><span>pondéré ${keur(p.m*PROBA[p.stage]/100)}</span></div>
+  <small style="${n<0?'color:var(--red)':''}">${esc(p.next)} · ${fmtD(p.due)}</small>
+  <select data-mv="${p.id}" aria-label="Étape">${STAGES.map(([s])=>`<option ${s===p.stage?'selected':''}>${s}</option>`).join('')}</select></div>`}
+function move(pid,stage){const p=S.P.find(x=>x.id===pid);if(!p||p.stage===stage)return;p.stage=stage;
+  if(p.mid){const m=byId(p.mid);m.inter.unshift({date:D(0),type:'Pipeline',res:`« ${p.lib} » passe à l'étape ${stage}.`,src:'CRM'})}
+  save();renderAll();toast(`Déplacé vers ${stage}`)}
+
+/* LISTE */
+function renderList(){
+  const q=$('#q').value.trim().toLowerCase(),fs=$('#fstat').value,ft=$('#ftype').value;
+  const rows=S.M.filter(m=>(!fs||m.statut===fs)&&(!ft||m.type===ft)&&(!q||[m.nom,m.contact.nom,m.secteur,m.type].join(' ').toLowerCase().includes(q)));
+  $('#tbl tbody').innerHTML=rows.map(m=>{const a=nextAct(m);const c=cumul(m);
+    const sc=m.statut==='À renouveler'?'red':m.statut==='Actif'?'ok':'';
+    return `<tr data-open="${m.id}" tabindex="0"><td><b>${esc(m.nom)}</b><br><span class="fine">${esc(m.contact.nom)}</span></td><td>${esc(m.type)}</td><td><span class="tag ${sc}">${esc(m.statut)}</span></td><td class="n">${c?eur(c):'—'}</td><td>${m.conv?fmtDY(m.conv.fin):'—'}</td><td>${a?esc(a.lib)+' <span class="fine">'+fmtD(a.due)+'</span>':'—'}</td></tr>`}).join('');
+}
+
+/* FICHE */
+let cur=null;
+function openFiche(id){cur=id;renderFiche();const d=$('#fiche');if(!d.open)d.showModal()}
+function renderFiche(){
+  const m=byId(cur);if(!m)return;const c=cumul(m);
+  const lastDon=m.dons.filter(d=>d.an===Y&&d.nat==='Financier').reduce((a,d)=>a+d.m,0);
+  const cpv=m.cp.reduce((a,x)=>a+x.v,0);const ratio=lastDon?cpv/lastDon*100:0;
+  const chk=(arr,k)=>arr.map((x,i)=>`<label class="chk ${x.f?'done':''}"><input type="checkbox" data-k="${k}" data-i="${i}" ${x.f?'checked':''}><span>${esc(x.lib)}<br><span class="fine">${x.f?'fait':'échéance '+fmtDY(x.due)+', '+rel(days(x.due))}</span></span>${x.v!==undefined?`<span class="v">${x.v?eur(x.v):'—'}</span>`:''}</label>`).join('')||'<p class="fine">Rien à suivre.</p>';
+  $('#fInner').innerHTML=`
+  <div class="fh"><div><h2 id="fTitle">${esc(m.nom)}</h2><span class="tag">${esc(m.type)}</span> <span class="tag ${m.statut==='À renouveler'?'red':''}">${esc(m.statut)}</span> <span class="fine">Suivi par ${esc(m.resp)}</span></div>
+  <div class="btns" style="margin:0"><button class="sm" data-brief="${m.id}">Briefing IA</button><button class="sm pri" id="fClose">Fermer</button></div></div>
+  <div class="fb">
+   <div><h3>Identité</h3><dl>
+    <dt>Secteur</dt><dd>${esc(m.secteur)}</dd>
+    <dt>Contact</dt><dd>${esc(m.contact.nom)}, ${esc(m.contact.role)}</dd>
+    <dt>Email</dt><dd>${esc(m.contact.email)||'—'}</dd>
+    <dt>Téléphone</dt><dd>${esc(m.contact.tel)||'—'}</dd>
+    <dt>Centres d'intérêt</dt><dd>${esc(m.interets)}</dd></dl></div>
+   <div><h3>Convention</h3>${m.conv?`<dl>
+    <dt>Référence</dt><dd>${esc(m.conv.ref)}</dd>
+    <dt>Période</dt><dd>${fmtDY(m.conv.debut)} au ${fmtDY(m.conv.fin)}</dd>
+    <dt>Montant</dt><dd>${eur(m.conv.m)}</dd>
+    <dt>Statut</dt><dd>${esc(m.conv.statut)}</dd>
+    <dt>Reçu fiscal</dt><dd>${esc(m.conv.recu)}</dd></dl>`:'<p class="fine">Pas de convention (don ponctuel ou prospect).</p>'}</div>
+   <div><h3>Historique des dons · ${c?eur(c):'aucun'}</h3>${m.dons.length?`<div class="scroll"><table><thead><tr><th>Année</th><th>Nature</th><th>Affectation</th><th style="text-align:right">Montant</th></tr></thead><tbody>${m.dons.map(d=>`<tr><td>${d.an}</td><td>${esc(d.nat)}</td><td>${esc(d.aff)}</td><td class="n">${eur(d.m)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="fine">Aucun don enregistré.</p>'}</div>
+   <div><h3>Contreparties dues</h3>${chk(m.cp,'cp')}
+    ${lastDon?`<p class="${ratio>25?'warn':'note'}" style="margin-top:10px">${ratio>25?'<b>Alerte</b> ':'<b>Contrôle IA</b> '}Contreparties valorisées à ${eur(cpv)}, soit ${ratio.toFixed(1)} % du don financier ${Y}. Repère usuel en mécénat d'entreprise : 25 % maximum.</p>`:''}</div>
+   <div><h3>Reporting dû au mécène</h3>${chk(m.rep,'rep')}</div>
+   <div><h3>Prochaines actions</h3>${chk(m.act,'act')}
+    <form class="form2" id="addAct" style="margin-top:10px"><div style="grid-column:span 2"><label for="aLib">Nouvelle action</label><input id="aLib" required></div><div><label for="aDue">Échéance</label><input id="aDue" type="date" value="${D(7)}" required></div><button>Ajouter</button></form></div>
+   <div class="full"><h3>Interactions</h3>
+    <form class="form2" id="addInt"><div><label for="iType">Type</label><select id="iType"><option>Email</option><option>Appel</option><option>Rendez-vous</option><option>Événement</option></select></div><div style="grid-column:span 2"><label for="iRes">Résumé</label><input id="iRes" required placeholder="Ce qui a été dit ou décidé"></div><button>Enregistrer</button></form>
+    ${m.inter.map(x=>`<div class="row"><div class="d">${fmtD(x.date)}<small>${esc(x.type)}</small></div><div class="t">${esc(x.res)}<small>Source : ${esc(x.src)} ${x.src==='IA (validé)'?'<span class="tag ia">IA</span>':''}</small></div></div>`).join('')||'<p class="fine">Aucune interaction enregistrée.</p>'}
+   </div>
+  </div>`;
+}
+
+/* IA */
+const IA=[
+ ['Mise à jour depuis les emails et comptes rendus','Claude lit les emails et notes de réunion liés à un mécène, puis propose une interaction, des actions et des dates. Vous validez en un clic.','Gmail, Outlook, Granola ou équivalent'],
+ ['Relances et échéances','Chaque lundi, liste des rapports, contreparties et renouvellements à venir, avec un brouillon d’email personnalisé pour chacun.','Tâche planifiée + boîte mail'],
+ ['Briefing avant rendez-vous','Une page : historique, engagements en cours, points sensibles, actualité du mécène, objectif du rendez-vous et questions à poser.','Fiche CRM + recherche web'],
+ ['Rapports aux mécènes','Pré-rédaction des bilans à partir des chiffres de la saison (enfants, concerts, présences) et du ton propre à chaque mécène.','Données d’activité + modèle de rapport'],
+ ['Prospection','Repérage de fondations et entreprises alignées (rapports RSE, appels à projets), score d’adéquation, premier email d’approche.','Recherche web + pipeline'],
+ ['Contrôles','Alerte si les contreparties dépassent le repère de 25 %, si un reçu fiscal n’est pas émis ou une convention arrive à terme sans relance.','Règles sur les données du CRM']
+];
+function renderIA(){
+  $('#iagrid').innerHTML=IA.map(([t,p,s])=>`<div class="ia-step"><h3>${t}</h3><p>${p}</p><small>Branché sur : ${s}</small></div>`).join('');
+  $('#briefSel').innerHTML=S.M.map(m=>`<option value="${m.id}">${esc(m.nom)}</option>`).join('');
+  renderRelances();
+}
+const MAIL_EX=`De : Hélène Garnier <h.garnier@arpeges.example.org>
+Objet : Suite à notre rendez-vous
+
+Bonjour Louis,
+
+Merci encore pour le rendez-vous d'hier, l'équipe a été très sensible à la présentation des orchestres.
+Notre conseil d'administration se réunira le 12 mars pour statuer sur le renouvellement.
+Pourriez-vous nous envoyer le bilan pédagogique de la saison d'ici le 31 janvier ?
+Nous aimerions également organiser une visite de répétition pour une dizaine de collaborateurs au printemps.
+
+Bien cordialement,
+Hélène Garnier
+Déléguée générale, Fondation Arpèges`;
+const MOIS={janvier:1,'février':2,fevrier:2,mars:3,avril:4,mai:5,juin:6,juillet:7,'août':8,aout:8,septembre:9,octobre:10,novembre:11,'décembre':12,decembre:12};
+function toDate(j,mo){const mm=MOIS[mo.toLowerCase()];let y=Y;const d=new Date(y,mm-1,+j);if(d<T0)y++;return y+'-'+pad(mm)+'-'+pad(+j)}
+let lastProp=null;
+function analyse(){
+  const t=$('#mail').value;const low=t.toLowerCase();
+  const m=S.M.find(x=>low.includes(x.nom.toLowerCase())||(x.contact.email&&low.includes(x.contact.email))||low.includes(x.contact.nom.toLowerCase()));
+  const sent=t.replace(/\n+/g,' ').split(/(?<=[.?!])\s+/);
+  const acts=[],dates=[];
+  for(const s of sent){
+    const dm=s.match(/(\d{1,2})(?:er)?\s+(janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)/i);
+    const due=dm?toDate(dm[1],dm[2]):null;
+    if(/pourriez-vous|merci de|pouvez-vous|nous envoyer|transmettre|aimerions|souhaiterions/i.test(s))acts.push({lib:s.replace(/^(Pourriez-vous|Pouvez-vous|Merci de)\s*/i,'').replace(/\s*\?$/,'').trim(),due:due||D(14)});
+    else if(due)dates.push({lib:s.trim(),due});
+  }
+  const sum=sent.filter(s=>s.length>30&&!/^(De|Objet|Bonjour|Bien)/.test(s)).slice(0,1).join(' ');
+  lastProp={mid:m&&m.id,acts,dates,sum};
+  $('#mailOut').innerHTML=!m?`<p>Aucun mécène reconnu dans ce texte. En production, Claude proposerait de créer une fiche ou de rattacher l'email à une fiche existante.</p>`:
+  `<h3>Propositions pour ${lk(m.id,m.nom)} <span class="tag ia">IA</span></h3>
+   <div class="prop"><b>Interaction</b> · Email du ${fmtD(D(0))}<br>${esc(sum||'Email reçu')}</div>
+   ${acts.map(a=>`<div class="prop"><b>Action</b> · avant le ${fmtDY(a.due)}<br>${esc(a.lib)}</div>`).join('')}
+   ${dates.map(a=>`<div class="prop"><b>Date clé</b> · ${fmtDY(a.due)}<br>${esc(a.lib)}</div>`).join('')}
+   ${/renouvel/i.test(t)?`<div class="prop"><b>Pipeline</b> · l'opportunité de renouvellement reste en Négociation, décision attendue à la date ci-dessus.</div>`:''}
+   <div class="btns"><button class="pri" id="apply">Valider et mettre à jour la fiche</button></div>`;
+}
+function applyProp(){const p=lastProp;if(!p||!p.mid)return;const m=byId(p.mid);
+  m.inter.unshift({date:D(0),type:'Email',res:p.sum||'Email reçu',src:'IA (validé)'});
+  p.acts.forEach(a=>m.act.push({lib:a.lib,due:a.due,f:false}));
+  p.dates.forEach(a=>m.act.push({lib:'Date clé : '+a.lib,due:a.due,f:false}));
+  save();renderAll();toast('Fiche mise à jour');openFiche(m.id)}
+
+function brief(id){const m=byId(id);const c=cumul(m);const a=m.act.filter(x=>!x.f);const cp=m.cp.filter(x=>!x.f);const r=m.rep.filter(x=>!x.f);const ps=S.P.filter(p=>p.mid===id&&p.stage!=='Perdu');
+  return `BRIEFING · ${m.nom}
+Préparé le ${fmtDY(D(0))} pour la directrice de Démos
+
+QUI
+${m.contact.nom}, ${m.contact.role}. ${m.type}, secteur ${m.secteur.toLowerCase()}.
+Sensible à : ${m.interets.toLowerCase()}.
+
+RELATION
+${c?`${eur(c)} donnés depuis ${Math.min(...m.dons.map(d=>d.an))}, dernier don ${eur(m.dons[m.dons.length-1].m)} (${m.dons[m.dons.length-1].nat.toLowerCase()}, ${m.dons[m.dons.length-1].aff}).`:'Pas encore donateur.'}
+${m.conv?`Convention ${m.conv.ref} : ${eur(m.conv.m)}, jusqu'au ${fmtDY(m.conv.fin)} (${rel(days(m.conv.fin))}).`:''}
+${m.inter[0]?`Dernier échange (${fmtD(m.inter[0].date)}) : ${m.inter[0].res}`:'Aucun échange enregistré.'}
+
+CE QUE NOUS LUI DEVONS
+${[...r.map(x=>`• ${x.lib}, ${fmtD(x.due)}`),...cp.map(x=>`• ${x.lib}, ${fmtD(x.due)}`)].join('\n')||'• Rien en attente.'}
+
+EN COURS
+${ps.map(p=>`• ${p.lib} : ${keur(p.m)}, étape ${p.stage}`).join('\n')||'• Aucune opportunité ouverte.'}
+${a.map(x=>`• À faire : ${x.lib} (${fmtD(x.due)})`).join('\n')}
+
+OBJECTIF DU RENDEZ-VOUS
+${ps[0]?`Faire avancer « ${ps[0].lib} » vers l'étape suivante.`:m.statut==='Prospect'?'Qualifier l\'intérêt et le budget.':'Remercier et entretenir la relation.'}
+
+QUESTIONS À POSER
+• Quel calendrier de décision et qui décide ?
+• Quels indicateurs d'impact attendez-vous dans nos bilans ?
+• Souhaitez-vous impliquer vos collaborateurs ?`.replace(/\n{3,}/g,'\n\n')}
+
+function relances(){return echeances().filter(e=>days(e.due)<=21&&e.k!=='act').map(e=>{const m=byId(e.mid);const prenom=m.contact.nom.split(' ')[0];
+  let corps;
+  if(e.k==='rep')corps=`Bonjour ${prenom},\n\nComme prévu, nous vous ferons parvenir « ${e.lib.toLowerCase()} » d'ici le ${fmtDY(e.due)}. Si vous souhaitez y voir figurer des indicateurs particuliers, je les intégrerai volontiers.\n\nBien cordialement,\nLouis`;
+  else if(e.k==='cp')corps=`Bonjour ${prenom},\n\nNous souhaitons organiser avec vous la contrepartie suivante : ${e.lib.toLowerCase()}. Pourriez-vous m'indiquer vos disponibilités et le nombre de participants ?\n\nBien cordialement,\nLouis`;
+  else corps=`Bonjour ${prenom},\n\nNotre convention arrive à échéance le ${fmtDY(e.due)}. Je serais ravi de vous présenter le bilan de ces années et nos perspectives pour la suite. Auriez-vous un créneau dans les prochaines semaines ?\n\nBien cordialement,\nLouis`;
+  return {e,m,obj:`${m.nom} · ${e.cat.toLowerCase()}`,corps}})}
+function renderRelances(){const R=relances();
+  $('#relances').innerHTML=`<div class="demo">${R.map((r,i)=>`<div class="out"><p style="margin:0 0 6px"><b>${esc(r.m.nom)}</b> <span class="tag ${days(r.e.due)<0?'red':''}">${r.e.cat} · ${fmtD(r.e.due)}</span></p><p class="fine" style="margin:0 0 8px">À : ${esc(r.m.contact.email)||'contact à trouver'}</p><pre>${esc(r.corps)}</pre><div class="btns"><button class="sm" data-copy="${i}">Copier le brouillon</button></div></div>`).join('')}</div>`||'<p class="fine">Aucune relance cette semaine.</p>';
+  renderRelances.R=R}
+
+/* MODELE */
+const MOD=[
+ ['Identité','Nom, type (entreprise, fondation, fonds de dotation, grand donateur), secteur, contact principal et autres contacts, suivi par (directrice ou RAF), centres d’intérêt.'],
+ ['Dons','Une ligne par versement : année, montant, nature (financier, compétences, en nature), affectation (orchestre, instruments, programme national), reçu fiscal.'],
+ ['Convention','Référence, dates, montant total et échéancier des tranches, statut de signature, clauses particulières, PDF signé.'],
+ ['Contreparties','Libellé, valeur estimée, échéance, fait ou non. Contrôle du ratio contreparties sur don.'],
+ ['Reporting','Livrables promis au mécène (bilans, indicateurs, photos, lettres) avec échéance et statut.'],
+ ['Interactions','Journal daté des emails, appels, rendez-vous, événements, avec la source (saisie, email, compte rendu, IA validée).'],
+ ['Pipeline','Opportunités : mécène, objet, montant, étape, probabilité, prochaine étape et date. Une fiche peut porter plusieurs opportunités.'],
+ ['Prochaines actions','Tâches datées rattachées à la fiche, qui alimentent le tableau de bord et les relances.']
+];
+const STACK=[
+ ['Option rapide : tableur partagé','Un onglet par objet (mécènes, dons, conventions, contreparties, reporting, interactions, pipeline). Gratuit, en place en une semaine, mais pas de vraies relations entre tables ni de rappels automatiques.'],
+ ['Option recommandée : base no-code','Airtable ou Notion reprennent exactement ce modèle avec des vues tableau de bord, pipeline et fiche. Les échéances déclenchent des rappels, et Claude s’y branche par connecteur pour lire et proposer des mises à jour.'],
+ ['Option outillée : CRM associatif','Un CRM dédié aux associations et fondations (gestion des dons, reçus fiscaux, campagnes). Plus complet, mais plus long à paramétrer et payant au nombre d’utilisateurs.'],
+ ['Règles à poser dès le départ','Données personnelles des contacts : base légale, durée de conservation et droits d’accès conformes au RGPD. Toute écriture proposée par l’IA reste soumise à validation humaine. Vérifier la politique de la maison sur les outils IA autorisés.']
+];
+function renderModele(){
+  $('#modele').innerHTML=MOD.map(([t,p])=>`<div class="panel"><h3>${t}</h3><p style="margin:0;font-size:15px">${p}</p></div>`).join('');
+  $('#stack').innerHTML=STACK.map(([t,p])=>`<div class="panel"><h3>${t}</h3><p style="margin:0;font-size:15px">${p}</p></div>`).join('');
+}
+
+/* ROUTE */
+const VIEWS=['tableau','pipeline','mecenes','ia','modele'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'tableau';
+  VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function renderAll(){renderTableau();renderBoard();renderList();renderIA();if(cur&&$('#fiche').open)renderFiche()}
+
+/* EVENTS */
+const types=[...new Set(S.M.map(m=>m.type))];
+$('#ftype').innerHTML+=types.map(t=>`<option>${esc(t)}</option>`).join('');
+['#q','#fstat','#ftype'].forEach(s=>$(s).addEventListener('input',renderList));
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');if(o){openFiche(o.dataset.open);return}
+  if(e.target.id==='fClose'){$('#fiche').close();return}
+  if(e.target.id==='apply'){applyProp();return}
+  const b=e.target.closest('[data-brief]');if(b){$('#fiche').close();location.hash='ia';$('#briefSel').value=b.dataset.brief;$('#briefOut').innerHTML=`<pre>${esc(brief(b.dataset.brief))}</pre>`;$('#briefOut').scrollIntoView({block:'center'});return}
+  const cp=e.target.closest('[data-copy]');if(cp){const r=renderRelances.R[+cp.dataset.copy];navigator.clipboard.writeText('Objet : '+r.obj+'\n\n'+r.corps).then(()=>toast('Brouillon copié'),()=>toast('Copie refusée par le navigateur'))}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const o=e.target.closest&&e.target.closest('[data-open]');if(o)openFiche(o.dataset.open)}});
+$('#fiche').addEventListener('click',e=>{if(e.target===$('#fiche'))$('#fiche').close()});
+$('#fiche').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const m=byId(cur);m[k][+e.target.dataset.i].f=e.target.checked;save();renderAll()});
+$('#fiche').addEventListener('submit',e=>{e.preventDefault();const m=byId(cur);
+  if(e.target.id==='addAct'){m.act.push({lib:$('#aLib').value.trim(),due:$('#aDue').value,f:false})}
+  if(e.target.id==='addInt'){m.inter.unshift({date:D(0),type:$('#iType').value,res:$('#iRes').value.trim(),src:'Saisie'})}
+  save();renderAll();toast('Enregistré')});
+const bd=$('#board');
+bd.addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(c)e.dataTransfer.setData('text/plain',c.dataset.pid)});
+bd.addEventListener('dragover',e=>{const c=e.target.closest('.col');if(c){e.preventDefault();c.classList.add('over')}});
+bd.addEventListener('dragleave',e=>{const c=e.target.closest('.col');if(c)c.classList.remove('over')});
+bd.addEventListener('drop',e=>{const c=e.target.closest('.col');if(!c)return;e.preventDefault();c.classList.remove('over');move(e.dataTransfer.getData('text/plain'),c.dataset.stage)});
+bd.addEventListener('change',e=>{if(e.target.dataset.mv)move(e.target.dataset.mv,e.target.value)});
+$('#mail').value=MAIL_EX;
+$('#mailEx').addEventListener('click',()=>{$('#mail').value=MAIL_EX});
+$('#analyse').addEventListener('click',analyse);
+$('#briefGo').addEventListener('click',()=>{$('#briefOut').innerHTML=`<pre>${esc(brief($('#briefSel').value))}</pre>`});
+$('#briefCopy').addEventListener('click',()=>{navigator.clipboard.writeText(brief($('#briefSel').value)).then(()=>toast('Briefing copié'),()=>toast('Copie refusée par le navigateur'))});
+$('#reset').addEventListener('click',()=>{S=SEED();save();renderAll();toast('Démo réinitialisée')});
+window.addEventListener('hashchange',route);
+renderModele();renderAll();route();
+}
+</script>
+</body>
+</html>
